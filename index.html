@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="杨雪元（Xueyuan Yang）个人科研主页，展示 Embodied AI 相关论文与摘要。"
+    />
+    <title>Xueyuan Yang | Embodied AI Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-pattern" aria-hidden="true"></div>
+
+    <header class="hero" id="top">
+      <nav class="top-nav">
+        <a class="brand" href="#top">Xueyuan Yang</a>
+
+        <div class="nav-actions">
+          <div class="nav-links">
+            <a data-i18n="navResearch" href="#research">Research</a>
+            <a data-i18n="navPublications" href="#publications">Publications</a>
+          </div>
+          <a class="top-email" href="mailto:XueyuanYang_ustb@163.com">XueyuanYang_ustb@163.com</a>
+          <div class="lang-switch" role="group" aria-label="Language switch">
+            <button class="lang-btn is-active" data-lang="zh" type="button">中</button>
+            <button class="lang-btn" data-lang="en" type="button">EN</button>
+          </div>
+        </div>
+      </nav>
+
+      <div class="hero-grid">
+        <section class="hero-main reveal" style="--delay: 0.05s">
+          <p class="hero-kicker" data-i18n="heroKicker">Embodied AI Research Portfolio</p>
+          <h1>
+            <span class="name-cn" data-i18n="heroNameCn">杨雪元</span>
+            <span class="name-en" data-i18n="heroNameEn">Xueyuan Yang</span>
+          </h1>
+          <p class="hero-role" data-i18n="heroRole">Embodied AI / Machine Learning Research</p>
+          <p class="hero-summary" data-i18n="heroSummary">
+            本站作为个人研究主页，集中展示代表性论文、摘要与相关链接，便于快速了解研究主题与方法。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" data-i18n="btnPublications" href="#publications">查看论文</a>
+            <a
+              class="btn btn-secondary"
+              data-i18n="btnResume"
+              href="resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              >下载简历</a
+            >
+          </div>
+        </section>
+
+        <aside class="hero-panel reveal" style="--delay: 0.12s">
+          <p class="panel-title" data-i18n="panelTitle">Research Snapshot</p>
+          <ul>
+            <li>
+              <span data-i18n="panel1Label">Focus</span>
+              <strong data-i18n="panel1Value">Embodied AI, Motion Reconstruction, Social Intelligence</strong>
+            </li>
+            <li>
+              <span data-i18n="panel2Label">Method</span>
+              <strong data-i18n="panel2Value">Multimodal learning, simulation benchmarking, robust perception</strong>
+            </li>
+            <li>
+              <span data-i18n="panel3Label">Themes</span>
+              <strong data-i18n="panel3Value">safe human-AI coexistence, social-norm reasoning, embodied simulation benchmarks</strong>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </header>
+
+    <main>
+      <section class="section reveal" id="research" style="--delay: 0.05s">
+        <div class="section-header">
+          <p class="section-tag" data-i18n="researchTag">Research Overview</p>
+          <h2 data-i18n="researchTitle">研究方向</h2>
+        </div>
+        <p class="section-text" data-i18n="researchBody">
+          我关注智能体在真实世界中的可信部署问题，重点研究“物理安全 + 社会规范”联合建模与评测，以及面向噪声场景的鲁棒运动感知。
+        </p>
+        <div class="chip-list" id="chip-list"></div>
+      </section>
+
+      <section class="section" id="publications">
+        <div class="section-header reveal" style="--delay: 0.05s">
+          <p class="section-tag" data-i18n="pubTag">Selected Publications</p>
+          <h2 data-i18n="pubTitle">论文与摘要</h2>
+          <p class="section-text" data-i18n="pubIntro">
+            下列工作按代表性排序，包含更完整摘要与链接，便于快速评估研究方向和技术深度。
+          </p>
+        </div>
+
+        <div class="publication-list" id="publication-list"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        <span data-i18n="footerPrefix">©</span>
+        <span id="year"></span>
+        <span data-i18n="footerSuffix">Xueyuan Yang. Hosted on GitHub Pages.</span>
+      </p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
