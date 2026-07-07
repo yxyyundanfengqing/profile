@@ -1,15 +1,7 @@
 const translations = {
   zh: {
-    navResearch: "研究方向",
-    navPublications: "论文",
-    heroKicker: "具身智能科研主页",
     heroNameCn: "杨雪元",
     heroNameEn: "Xueyuan Yang",
-    heroRole: "Embodied AI / 机器学习研究",
-    heroSummary:
-      "本站作为个人研究主页，集中展示代表性论文、摘要与相关链接，便于快速了解研究主题与方法。",
-    btnPublications: "查看论文",
-    btnResume: "查看简历",
     panelTitle: "研究概览",
     panel1Label: "方向",
     panel1Value: "具身智能、运动重建、社会智能",
@@ -20,7 +12,7 @@ const translations = {
     researchTag: "Research Overview",
     researchTitle: "研究方向",
     researchBody:
-      "我关注智能体在真实世界中的可信部署问题，重点研究“物理安全 + 社会规范”联合建模与评测，以及面向噪声场景的鲁棒运动感知。",
+      "我主要对多模态感知、具身智能、社交智能以及 agent 框架方向感兴趣。具体而言，我关注智能体如何融合视觉、语言与环境信息，在具身场景中完成感知、理解、推理与决策；同时也希望探索面向复杂任务的 agent 架构设计，包括任务分解、工具调用、记忆机制、多智能体协作与社会规范推理等问题。",
     pubTag: "Selected Publications",
     pubTitle: "论文与摘要",
     pubIntro: "下列工作按代表性排序，包含更完整摘要与链接，便于快速评估研究方向和技术深度。",
@@ -32,16 +24,8 @@ const translations = {
     footerSuffix: "Xueyuan Yang. 基于 GitHub Pages 部署。",
   },
   en: {
-    navResearch: "Research",
-    navPublications: "Publications",
-    heroKicker: "Embodied AI Research Portfolio",
     heroNameCn: "Xueyuan Yang",
     heroNameEn: "Embodied AI Portfolio",
-    heroRole: "Embodied AI / Machine Learning Research",
-    heroSummary:
-      "This page presents representative publications, extended abstracts, and links for a concise view of my research themes and methods.",
-    btnPublications: "View Publications",
-    btnResume: "View Resume",
     panelTitle: "Research Snapshot",
     panel1Label: "Focus",
     panel1Value: "Embodied AI, motion reconstruction, social intelligence",
@@ -52,7 +36,7 @@ const translations = {
     researchTag: "Research Overview",
     researchTitle: "Research Interests",
     researchBody:
-      "I study trustworthy deployment of intelligent agents in real-world settings, with an emphasis on joint modeling of physical safety and social norms, plus robust motion perception under noisy conditions.",
+      "I am primarily interested in multimodal perception, embodied intelligence, social intelligence, and agent frameworks. In particular, I focus on how agents integrate visual, linguistic, and environmental information to perceive, understand, reason, and make decisions in embodied settings. I am also interested in agent architecture for complex tasks, including task decomposition, tool use, memory mechanisms, multi-agent collaboration, and social-norm reasoning.",
     pubTag: "Selected Publications",
     pubTitle: "Publications & Abstracts",
     pubIntro:
@@ -64,17 +48,6 @@ const translations = {
     footerPrefix: "©",
     footerSuffix: "Xueyuan Yang. Hosted on GitHub Pages.",
   },
-};
-
-const researchTags = {
-  zh: ["具身智能", "3D 人体运动重建", "社会智能评测", "多模态感知", "仿真平台"],
-  en: [
-    "Embodied AI",
-    "3D Human Motion Reconstruction",
-    "Social Intelligence Benchmark",
-    "Multimodal Perception",
-    "Simulation Platform",
-  ],
 };
 
 const publications = [
@@ -97,16 +70,12 @@ const publications = [
     },
     links: [
       {
-        label: { zh: "AAAI 页面", en: "AAAI Page" },
+        label: { zh: "Paper", en: "Paper" },
         url: "https://ojs.aaai.org/index.php/AAAI/article/view/28888",
       },
       {
-        label: { zh: "PDF", en: "PDF" },
-        url: "https://ojs.aaai.org/index.php/AAAI/article/download/28888/29688",
-      },
-      {
-        label: { zh: "DOI", en: "DOI" },
-        url: "https://doi.org/10.1609/aaai.v38i9.28888",
+        label: { zh: "Video", en: "Video" },
+        url: "https://ojs.aaai.org/index.php/AAAI/article/view/28888/29689",
       },
     ],
   },
@@ -128,12 +97,12 @@ const publications = [
     },
     links: [
       {
-        label: { zh: "arXiv", en: "arXiv" },
+        label: { zh: "Paper", en: "Paper" },
         url: "https://arxiv.org/abs/2512.19992",
       },
       {
-        label: { zh: "PDF", en: "PDF" },
-        url: "https://arxiv.org/pdf/2512.19992",
+        label: { zh: "Demo", en: "Demo" },
+        url: "https://huggingface.co/spaces/anonymous-author-paper-2025/S3IT",
       },
     ],
   },
@@ -155,7 +124,7 @@ const publications = [
     },
     links: [
       {
-        label: { zh: "项目主页", en: "Project Page" },
+        label: { zh: "Project Page", en: "Project Page" },
         url: "https://tongsim-platform.github.io/tongsim/",
       },
       {
@@ -190,8 +159,8 @@ const publications = [
     },
     links: [
       {
-        label: { zh: "Poster PDF", en: "Poster PDF" },
-        url: "VR_P1179.pdf",
+        label: { zh: "Paper", en: "Paper" },
+        url: "https://ieeexplore.ieee.org/document/11489790",
       },
     ],
   },
@@ -199,7 +168,6 @@ const publications = [
 
 const langButtons = Array.from(document.querySelectorAll(".lang-btn"));
 const publicationList = document.getElementById("publication-list");
-const chipList = document.getElementById("chip-list");
 
 const revealObserver = new IntersectionObserver(
   (entries) => {
@@ -348,16 +316,6 @@ function renderPublications(lang) {
   });
 }
 
-function renderChips(lang) {
-  chipList.innerHTML = "";
-  researchTags[lang].forEach((text) => {
-    const chip = document.createElement("span");
-    chip.className = "chip";
-    chip.textContent = text;
-    chipList.append(chip);
-  });
-}
-
 function renderStaticText(lang) {
   const dict = translations[lang];
   document.querySelectorAll("[data-i18n]").forEach((node) => {
@@ -385,7 +343,6 @@ function setLanguage(lang) {
   }
 
   renderStaticText(safeLang);
-  renderChips(safeLang);
   renderPublications(safeLang);
   setActiveLanguageButton(safeLang);
 }

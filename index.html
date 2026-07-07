@@ -24,10 +24,6 @@
         <a class="brand" href="#top">Xueyuan Yang</a>
 
         <div class="nav-actions">
-          <div class="nav-links">
-            <a data-i18n="navResearch" href="#research">Research</a>
-            <a data-i18n="navPublications" href="#publications">Publications</a>
-          </div>
           <a class="top-email" href="mailto:XueyuanYang_ustb@163.com">XueyuanYang_ustb@163.com</a>
           <div class="lang-switch" role="group" aria-label="Language switch">
             <button class="lang-btn is-active" data-lang="zh" type="button">中</button>
@@ -38,60 +34,25 @@
 
       <div class="hero-grid">
         <section class="hero-main reveal" style="--delay: 0.05s">
-          <p class="hero-kicker" data-i18n="heroKicker">Embodied AI Research Portfolio</p>
           <h1>
             <span class="name-cn" data-i18n="heroNameCn">杨雪元</span>
             <span class="name-en" data-i18n="heroNameEn">Xueyuan Yang</span>
           </h1>
-          <p class="hero-role" data-i18n="heroRole">Embodied AI / Machine Learning Research</p>
-          <p class="hero-summary" data-i18n="heroSummary">
-            本站作为个人研究主页，集中展示代表性论文、摘要与相关链接，便于快速了解研究主题与方法。
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" data-i18n="btnPublications" href="#publications">查看论文</a>
-            <a
-              class="btn btn-secondary"
-              data-i18n="btnResume"
-              href="resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              >下载简历</a
-            >
+          <div class="hero-research">
+            <p class="hero-research-label" data-i18n="researchTitle">研究方向</p>
+            <p class="hero-research-text" data-i18n="researchBody">
+              我主要对多模态感知、具身智能、社交智能以及 agent 框架方向感兴趣。具体而言，我关注智能体如何融合视觉、语言与环境信息，在具身场景中完成感知、理解、推理与决策；同时也希望探索面向复杂任务的 agent 架构设计，包括任务分解、工具调用、记忆机制、多智能体协作与社会规范推理等问题。
+            </p>
           </div>
         </section>
 
-        <aside class="hero-panel reveal" style="--delay: 0.12s">
-          <p class="panel-title" data-i18n="panelTitle">Research Snapshot</p>
-          <ul>
-            <li>
-              <span data-i18n="panel1Label">Focus</span>
-              <strong data-i18n="panel1Value">Embodied AI, Motion Reconstruction, Social Intelligence</strong>
-            </li>
-            <li>
-              <span data-i18n="panel2Label">Method</span>
-              <strong data-i18n="panel2Value">Multimodal learning, simulation benchmarking, robust perception</strong>
-            </li>
-            <li>
-              <span data-i18n="panel3Label">Themes</span>
-              <strong data-i18n="panel3Value">safe human-AI coexistence, social-norm reasoning, embodied simulation benchmarks</strong>
-            </li>
-          </ul>
+        <aside class="hero-portrait reveal" style="--delay: 0.12s">
+          <img src="assets/avatar.jpg" alt="Xueyuan Yang portrait" />
         </aside>
       </div>
     </header>
 
     <main>
-      <section class="section reveal" id="research" style="--delay: 0.05s">
-        <div class="section-header">
-          <p class="section-tag" data-i18n="researchTag">Research Overview</p>
-          <h2 data-i18n="researchTitle">研究方向</h2>
-        </div>
-        <p class="section-text" data-i18n="researchBody">
-          我关注智能体在真实世界中的可信部署问题，重点研究“物理安全 + 社会规范”联合建模与评测，以及面向噪声场景的鲁棒运动感知。
-        </p>
-        <div class="chip-list" id="chip-list"></div>
-      </section>
-
       <section class="section" id="publications">
         <div class="section-header reveal" style="--delay: 0.05s">
           <p class="section-tag" data-i18n="pubTag">Selected Publications</p>
