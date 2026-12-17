@@ -4,52 +4,47 @@ const translations = {
     "pageDescription": "杨雪元（Xueyuan Yang）的研究主页，围绕人体运动捕捉与三维重建、具身机器人、人机交互，展示运动重建、具身智能与交互式图像分割等合作研究。",
     "skipLink": "跳至论文",
     "navPublications": "论文",
-    "heroEyebrow": "个人研究主页",
-    "heroNameCn": "杨雪元",
-    "heroNameEn": "Xueyuan Yang",
-    "researchTitle": "研究方向",
-    "interest3D": "人体运动捕捉与三维重建",
-    "interestRobotics": "具身机器人",
-    "interestHCI": "人机交互",
-    "researchBody": "我关注人体运动捕捉与三维重建，并进一步探索运动感知与表示如何支持具身机器人的行动，以及人与智能系统的自然协作。",
-    "researchRelated": "相关方向：多模态感知、社会智能与 agent 框架。",
-    "portraitAlt": "杨雪元的照片",
-    "pubTag": "Selected Publications",
-    "pubTitle": "论文与研究",
-    "pubIntro": "以下按代表性列出研究工作。作者顺序与原论文一致，加粗标出本人；预印本与正式发表分别标注。",
-    "abstractLabel": "阅读摘要",
+    "portraitAlt": "杨雪元在湖边的照片",
+    "abstractLabel": "摘要",
     "allAuthors": "完整作者名单",
     "figureAlt": "论文研究示意图：",
-    "footerSuffix": "Xueyuan Yang · 基于 GitHub Pages 部署"
+    "navAbout": "关于我",
+    "contact": "联系我",
+    "pubTitle": "论文与研究",
+    "all": "全部",
+    "published": "已发表",
+    "preprint": "预印本",
+    "backTop": "返回顶部",
+    "enlarge": "放大查看",
+    "closeLabel": "收起摘要",
+    "hideAuthors": "收起名单"
   },
   "en": {
     "pageTitle": "Xueyuan Yang | Research Portfolio",
     "pageDescription": "Xueyuan Yang’s research portfolio, covering human motion capture and 3D reconstruction, embodied robotics, and human–computer interaction, with work on motion reconstruction, embodied AI, and interactive image segmentation.",
     "skipLink": "Skip to publications",
     "navPublications": "Publications",
-    "heroEyebrow": "Research portfolio",
-    "heroNameCn": "Xueyuan Yang",
-    "heroNameEn": "杨雪元",
-    "researchTitle": "Research areas",
-    "interest3D": "Human motion capture & 3D reconstruction",
-    "interestRobotics": "Embodied robotics",
-    "interestHCI": "Human–computer interaction",
-    "researchBody": "I focus on human motion capture and 3D reconstruction, and explore how motion perception and representation can support embodied robots’ actions and natural collaboration between people and intelligent systems.",
-    "researchRelated": "Related areas: multimodal perception, social intelligence, and agent frameworks.",
-    "portraitAlt": "Portrait of Xueyuan Yang",
-    "pubTag": "Selected Publications",
-    "pubTitle": "Publications & research",
-    "pubIntro": "Selected research, ordered by relevance. Author order follows the original papers, with my name in bold. Preprints and published work are labeled separately.",
-    "abstractLabel": "Read abstract",
+    "portraitAlt": "Xueyuan Yang by the lake",
+    "abstractLabel": "Abstract",
     "allAuthors": "Full author list",
     "figureAlt": "Research illustration for ",
-    "footerSuffix": "Xueyuan Yang · Hosted on GitHub Pages"
+    "navAbout": "About",
+    "contact": "Contact",
+    "pubTitle": "Publications",
+    "all": "All",
+    "published": "Published",
+    "preprint": "Preprints",
+    "backTop": "Back to top",
+    "enlarge": "Enlarge figure",
+    "closeLabel": "Hide abstract",
+    "hideAuthors": "Collapse authors"
   }
 };
 
 const publications = [
   {
     "venue": "AAAI 2024",
+    "type": "published",
     "year": "2024",
     "status": {
       "zh": "会议论文",
@@ -88,6 +83,7 @@ const publications = [
   },
   {
     "venue": "arXiv 2512.19992",
+    "type": "preprint",
     "year": "2025",
     "status": {
       "zh": "预印本",
@@ -126,6 +122,7 @@ const publications = [
   },
   {
     "venue": "arXiv 2512.20206",
+    "type": "preprint",
     "year": "2025",
     "status": {
       "zh": "预印本 · 仿真平台",
@@ -172,6 +169,7 @@ const publications = [
   },
   {
     "venue": "IEEE VR 2026 (VRW)",
+    "type": "published",
     "year": "2026",
     "status": {
       "zh": "已发表 · 海报论文",
@@ -211,6 +209,7 @@ const publications = [
   {
     "id": "symmetry-2022",
     "venue": "Symmetry 14(11), 2396",
+    "type": "published",
     "year": "2022",
     "status": {
       "zh": "期刊论文",
@@ -248,23 +247,6 @@ const publications = [
   }
 ];
 
-const langButtons = Array.from(document.querySelectorAll(".lang-btn"));
-const publicationList = document.getElementById("publication-list");
-const motionAllowed = typeof IntersectionObserver !== "undefined" &&
-  !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const revealObserver = motionAllowed ? new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("is-visible");
-      revealObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.08 }) : null;
-
-function observeReveal(element) {
-  if (revealObserver) revealObserver.observe(element);
-}
-
 function authorNames(names) {
   const fragment = document.createDocumentFragment();
   names.split(/(Xueyuan Yang)/g).forEach((name) => {
@@ -279,170 +261,197 @@ function authorNames(names) {
   return fragment;
 }
 
-function createPaperCard(paper, lang, index, openDetails) {
+const list = document.getElementById("publication-list");
+const template = document.getElementById("paper-template");
+const viewer = document.getElementById("viewer");
+const filters = document.querySelector(".filters");
+const languages = document.querySelector(".lang-switch");
+let activeFilter = "all";
+
+const symbols = {
+  Paper: "M6 3h8l5 5v13H6z M14 3v6h5 M9 13h7m-7 4h5",
+  Presentation: "M3 4h18v13H3z M12 17v4m-4 0h8 M10 8l5 2.5L10 13z",
+  Demo: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M10 8l6 4-6 4z",
+  "Project Page": "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M2 12h20 M12 2c6 5 6 15 0 20-6-5-6-15 0-20z",
+  Code: "M8 6l-6 6 6 6 M16 6l6 6-6 6",
+  DOI: "M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2 M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2",
+  Abstract: "M4 5h16 M4 10h16 M4 15h10 M4 20h6",
+};
+
+function icon(name) {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");
+  const path = document.createElementNS(svg.namespaceURI, "path");
+  path.setAttribute("d", symbols[name] || symbols.Paper);
+  svg.append(path);
+  return svg;
+}
+
+function openViewer(source, title) {
+  const image = viewer.querySelector("img");
+  image.src = source.src;
+  image.alt = source.alt;
+  document.getElementById("figure-title").textContent = title;
+  viewer.showModal();
+}
+
+document.querySelector(".portrait").addEventListener("click", (event) => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || !viewer.showModal) return;
+  event.preventDefault();
+  openViewer(event.currentTarget.querySelector("img"), "Xueyuan Yang · 杨雪元");
+});
+
+viewer.addEventListener("click", (event) => {
+  if (event.target === viewer) viewer.close();
+});
+
+function createPaper(paper, lang, expanded) {
   const dict = translations[lang];
-  const card = document.createElement("article");
-  card.className = "paper reveal";
+  const card = template.content.firstElementChild.cloneNode(true);
   card.id = paper.id;
-  card.setAttribute("aria-labelledby", `${paper.id}-title`);
-  card.style.setProperty("--delay", `${Math.min(index * 0.04, 0.12)}s`);
+  card.dataset.type = paper.type;
+  const title = card.querySelector("h3");
+  title.id = paper.id + "-title";
+  card.setAttribute("aria-labelledby", title.id);
+  const link = title.querySelector("a");
+  link.href = paper.links.find((item) => item.label.en === "Paper")?.url || paper.links[0].url;
+  link.textContent = paper.title;
 
-  if (paper.teaser?.src) {
-    const figure = document.createElement("a");
-    figure.className = "paper-teaser";
-    figure.href = paper.links[0].url;
-    figure.target = "_blank";
-    figure.rel = "noopener noreferrer";
-    const image = document.createElement("img");
-    image.src = paper.teaser.src;
-    image.alt = dict.figureAlt + paper.title;
-    image.loading = "lazy";
-    image.decoding = "async";
-    figure.append(image);
-    const visual = document.createElement("div");
-    visual.className = "paper-visual";
-    visual.append(figure);
-    if (paper.id === "symmetry-2022") {
-      const credit = document.createElement("p");
-      credit.className = "figure-credit";
-      credit.append(document.createTextNode("Figure 4 · "));
-      const source = document.createElement("a");
-      source.href = "https://doi.org/10.3390/sym14112396";
-      source.textContent = "Sun et al., Symmetry 2022";
-      const license = document.createElement("a");
-      license.href = "https://creativecommons.org/licenses/by/4.0/";
-      license.textContent = "CC BY 4.0";
-      credit.append(source, document.createTextNode(" · "), license);
-      visual.append(credit);
-    }
-    card.append(visual);
-  } else {
-    card.classList.add("paper-without-teaser");
-  }
+  const figure = card.querySelector(".paper-teaser");
+  const image = figure.querySelector("img");
+  image.src = paper.teaser.src;
+  image.alt = dict.figureAlt + paper.title;
+  figure.setAttribute("aria-label", dict.enlarge + " · " + paper.title);
+  figure.addEventListener("click", () => openViewer(image, paper.title));
+  card.querySelector(".figure-credit").hidden = paper.id !== "symmetry-2022";
 
-  const main = document.createElement("div");
-  main.className = "paper-main";
-  const meta = document.createElement("div");
-  meta.className = "paper-meta";
-  const venue = document.createElement("span");
-  venue.className = "venue";
-  venue.textContent = paper.venue;
-  const status = document.createElement("span");
-  status.className = "status";
-  status.textContent = paper.status[lang];
-  const year = document.createElement("span");
-  year.className = "paper-year";
-  year.textContent = paper.year;
-  meta.append(venue, status, year);
-
-  const title = document.createElement("h3");
-  title.className = "paper-title";
-  title.id = `${paper.id}-title`;
-  const titleLink = document.createElement("a");
-  titleLink.href = paper.links.find((link) => link.label.en === "Paper")?.url || paper.links[0].url;
-  titleLink.target = "_blank";
-  titleLink.rel = "noopener noreferrer";
-  titleLink.textContent = paper.title;
-  title.append(titleLink);
-  main.append(meta, title);
-
+  const venue = paper.venue.includes(paper.year) ? paper.venue : paper.venue + " · " + paper.year;
+  card.querySelector(".venue").textContent = venue;
+  card.querySelector(".status").textContent = paper.status[lang];
+  const authors = card.querySelector(".paper-authors");
   if (paper.authorsPreview) {
-    const authors = document.createElement("details");
-    authors.className = "paper-author-details";
-    authors.id = `${paper.id}-authors`;
-    authors.open = openDetails.has(authors.id);
-    const preview = document.createElement("summary");
-    preview.className = "paper-authors";
-    preview.append(authorNames(paper.authorsPreview));
-    const hint = document.createElement("span");
-    hint.className = "authors-hint";
-    hint.textContent = ` · ${dict.allAuthors}`;
-    preview.append(hint);
-    const full = document.createElement("p");
-    full.className = "paper-authors full-authors";
-    full.append(authorNames(paper.authors));
-    authors.append(preview, full);
-    main.append(authors);
+    const toggle = document.createElement("button");
+    toggle.className = "authors-hint";
+    toggle.type = "button";
+    toggle.lang = lang;
+    toggle.id = paper.id + "-authors";
+    function showAuthors(all) {
+      authors.replaceChildren(authorNames(all ? paper.authors : paper.authorsPreview), " ", toggle);
+      toggle.textContent = all ? dict.hideAuthors : dict.allAuthors;
+      toggle.setAttribute("aria-expanded", String(all));
+    }
+    showAuthors(expanded.has(toggle.id));
+    toggle.addEventListener("click", () => {
+      showAuthors(toggle.getAttribute("aria-expanded") !== "true");
+      toggle.focus({preventScroll: true});
+    });
   } else {
-    const authors = document.createElement("p");
-    authors.className = "paper-authors";
     authors.append(authorNames(paper.authors));
-    main.append(authors);
   }
 
-  const overview = document.createElement("p");
-  overview.className = "paper-overview";
-  overview.textContent = paper.summary[lang];
-  main.append(overview);
+  card.querySelector(".paper-overview").textContent = paper.summary[lang];
+  const links = card.querySelector(".paper-links");
+  for (const item of paper.links) {
+    const action = document.createElement("a");
+    action.href = item.url;
+    action.target = "_blank";
+    action.rel = "noopener noreferrer";
+    action.append(icon(item.label.en), item.label[lang]);
+    links.append(action);
+  }
 
-  const links = document.createElement("div");
-  links.className = "paper-links";
-  paper.links.forEach((item) => {
-    const link = document.createElement("a");
-    link.href = item.url;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = item.label[lang];
-    links.append(link);
-  });
-
-  const abstract = document.createElement("details");
-  abstract.className = "paper-abstract";
-  abstract.id = `${paper.id}-abstract`;
-  abstract.open = openDetails.has(abstract.id);
-  const label = document.createElement("summary");
-  label.textContent = dict.abstractLabel;
-  const text = document.createElement("p");
-  text.className = "block-text";
-  text.textContent = paper.abstract[lang];
-  abstract.append(label, text);
-  main.append(links, abstract);
-  card.append(main);
+  const abstract = card.querySelector(".block-text");
+  abstract.id = paper.id + "-abstract";
+  abstract.textContent = paper.abstract[lang];
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.id = paper.id + "-toggle";
+  toggle.setAttribute("aria-controls", abstract.id);
+  function showAbstract(show) {
+    abstract.hidden = !show;
+    toggle.setAttribute("aria-expanded", String(show));
+    toggle.replaceChildren(icon("Abstract"), show ? dict.closeLabel : dict.abstractLabel);
+  }
+  showAbstract(expanded.has(toggle.id));
+  toggle.addEventListener("click", () => showAbstract(abstract.hidden));
+  links.append(toggle);
   return card;
 }
 
-function renderPublications(lang) {
-  const openDetails = new Set(Array.from(publicationList.querySelectorAll("details[open]"), (el) => el.id));
-  if (revealObserver) publicationList.querySelectorAll(".reveal").forEach((el) => revealObserver.unobserve(el));
-  const fragment = document.createDocumentFragment();
-  publications.forEach((paper, index) => fragment.append(createPaperCard(paper, lang, index, openDetails)));
-  publicationList.replaceChildren(fragment);
-  publicationList.querySelectorAll(".reveal").forEach(observeReveal);
-}
-
-function setLanguage(lang) {
-  const safeLang = lang === "en" ? "en" : "zh";
-  const dict = translations[safeLang];
-  document.documentElement.lang = safeLang === "zh" ? "zh-CN" : "en";
-  document.title = dict.pageTitle;
-  document.querySelector('meta[name="description"]').content = dict.pageDescription;
-  document.querySelectorAll("[data-i18n]").forEach((node) => {
-    const text = dict[node.dataset.i18n];
-    if (text) node.textContent = text;
-  });
-  document.querySelector(".hero-portrait img").alt = dict.portraitAlt;
-  langButtons.forEach((button) => {
-    const active = button.dataset.lang === safeLang;
-    button.classList.toggle("is-active", active);
-    button.setAttribute("aria-pressed", String(active));
-  });
-  renderPublications(safeLang);
-  try {
-    localStorage.setItem("portfolio_lang", safeLang);
-  } catch {
-    // Language switching also works when browser storage is unavailable.
+function filterPapers(type) {
+  activeFilter = type;
+  for (const button of filters.querySelectorAll("button")) {
+    button.setAttribute("aria-pressed", String(button.dataset.filter === type));
+  }
+  for (const article of list.children) {
+    article.hidden = type !== "all" && article.dataset.type !== type;
   }
 }
 
-langButtons.forEach((button) => button.addEventListener("click", () => setLanguage(button.dataset.lang)));
-const savedLanguage = (() => {
-  try { return localStorage.getItem("portfolio_lang"); } catch { return null; }
-})();
-setLanguage(savedLanguage || "zh");
+// Direct links to a paper should work even when a different type is selected.
+function showLinkedPaper() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target?.matches(".paper[hidden]")) {
+    filterPapers("all");
+    target.scrollIntoView();
+  }
+}
+
+filters.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-filter]");
+  if (button) filterPapers(button.dataset.filter);
+});
+window.addEventListener("hashchange", showLinkedPaper);
+document.querySelectorAll(".bio a[href^='#']").forEach((link) => {
+  link.addEventListener("click", () => {
+    if (document.querySelector(link.hash)?.hidden) filterPapers("all");
+  });
+});
+
+function setLanguage(lang) {
+  const dict = translations[lang];
+  document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+  document.title = dict.pageTitle;
+  document.querySelector('meta[name="description"]').content = dict.pageDescription;
+  document.querySelectorAll("[data-i18n]").forEach((node) => {
+    node.textContent = dict[node.dataset.i18n];
+  });
+  document.querySelector(".portrait img").alt = dict.portraitAlt;
+  for (const button of languages.querySelectorAll("button")) {
+    button.setAttribute("aria-pressed", String(button.dataset.lang === lang));
+  }
+  const expanded = new Set(Array.from(list.querySelectorAll('[aria-expanded="true"]'), (button) => button.id));
+  list.replaceChildren(...publications.map((paper) => createPaper(paper, lang, expanded)));
+  filterPapers(activeFilter);
+}
+
+languages.addEventListener("click", (event) => {
+  const lang = event.target.dataset.lang;
+  if (!lang) return;
+  setLanguage(lang);
+  updateNavigation();
+  try { localStorage.setItem("portfolio_lang", lang); } catch { /* Private browsing */ }
+});
+
+let savedLanguage;
+try { savedLanguage = localStorage.getItem("portfolio_lang"); } catch { /* Storage disabled */ }
+setLanguage(savedLanguage === "en" ? "en" : "zh");
+languages.hidden = filters.hidden = false;
 document.getElementById("year").textContent = new Date().getFullYear();
 
-// Progressive enhancement: static content stays visible without motion support.
-if (revealObserver) {
-  document.documentElement.classList.add("motion-ready");
-  document.querySelectorAll(".reveal").forEach(observeReveal);
+const publicationsSection = document.getElementById("publications");
+const aboutLink = document.querySelector('.top-nav a[href="#about"]');
+const papersLink = document.querySelector('.top-nav a[href="#publications"]');
+function updateNavigation() {
+  const readingPapers = publicationsSection.getBoundingClientRect().top < Math.min(window.innerHeight * 0.32, 320);
+  const current = readingPapers ? papersLink : aboutLink;
+  const other = readingPapers ? aboutLink : papersLink;
+  if (!current.hasAttribute("aria-current")) {
+    other.removeAttribute("aria-current");
+    current.setAttribute("aria-current", "location");
+  }
 }
+window.addEventListener("scroll", updateNavigation, { passive: true });
+window.addEventListener("resize", updateNavigation);
+updateNavigation();

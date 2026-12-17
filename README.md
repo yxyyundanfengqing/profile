@@ -17,10 +17,11 @@ These areas connect human motion perception and representation with embodied act
 The site uses HTML, CSS, and JavaScript, with no package installation or build step.
 
 - Chinese and English content, with a persistent language preference when browser storage is available.
-- Publication summaries, expandable abstracts, and source links, with published work and preprints labeled separately.
+- Publication summaries, expandable abstracts, and source links, with filters for published work and preprints.
 - Original author ordering, highlighted personal authorship, and expandable full author lists for large collaborations.
 - Responsive layouts, keyboard-operable disclosures, reduced-motion support, and static publication links when JavaScript is disabled.
-- WebP research figures displayed without cropping, alongside retained source images where available.
+- An animated signature, links to the three institutions, and locally hosted fonts. The signature is static when reduced motion is enabled.
+- The portrait and all five figures open in a full-image viewer. Press Escape or use the close button to return to the page.
 
 ## Repository structure
 
@@ -30,7 +31,10 @@ The site uses HTML, CSS, and JavaScript, with no package installation or build s
 ├── script.js           # Bilingual text, publication data, and interactions
 ├── styles.css          # Typography, layout, and responsive styles
 ├── assets/
-│   ├── avatar.jpg      # Profile portrait
+│   ├── portrait.png    # Profile photo, shown uncropped in the viewer
+│   ├── signature.svg   # Animated wordmark
+│   ├── organizations/  # Institution logos
+│   ├── fonts/          # Local fonts and licenses
 │   ├── favicon.svg     # Site icon
 │   └── teasers/        # Publication figures and optimized WebP assets
 └── README.md
@@ -50,13 +54,14 @@ Open [localhost:8000](http://localhost:8000/). Python is only used to serve the 
 
 | Content | Location |
 | --- | --- |
-| Research areas, biography, and interface text | `translations` in `script.js`; corresponding static text in `index.html` |
+| Biography and affiliations | `.bio` and `.affiliations` in `index.html` |
+| Interface text | `translations` in `script.js` and static fallback text in `index.html` |
 | Publications and external resources | `publications` in `script.js`; fallback links in `index.html` |
 | Portrait and publication figures | `assets/` |
 | Email and navigation | `index.html` |
 | Visual design and responsive behavior | `styles.css` |
 
-Each publication has a stable `id`, venue, year, publication status, ordered authors, bilingual `summary` and `abstract`, and source links. Keep the full author sequence in `authors`; an optional `authorsPreview` may shorten long lists using ellipses while preserving the original order. Place figures in `assets/teasers/` and reference them through `teaser.src`.
+Each publication has a stable `id`, venue, year, `type` (`published` or `preprint`), publication status, ordered authors, bilingual `summary` and `abstract`, and source links. Keep the full author sequence in `authors`; an optional `authorsPreview` may shorten long lists using ellipses while preserving the original order. Place figures in `assets/teasers/` and reference them through `teaser.src`.
 
 Update Chinese and English entries together. Keep page descriptions and static fallback content consistent with the rendered page. When changing CSS or JavaScript, update the corresponding version query in `index.html` so returning visitors receive the latest assets.
 
@@ -75,6 +80,12 @@ Publication metadata and links refer to the following primary sources:
 | TongSIM | [arXiv:2512.20206](https://arxiv.org/abs/2512.20206) · [Project](https://tongsim-platform.github.io/tongsim/) |
 | Trustworthy human–AI coexistence | [IEEE VRW 2026](https://doi.org/10.1109/VRW70859.2026.00248) |
 | Interactive image segmentation | [Symmetry 2022](https://doi.org/10.3390/sym14112396) |
+
+## Typography and visual assets
+
+The site serves Hanken Grotesk (Latin) and Noto Sans SC (a subset covering the Chinese text on this page) locally. Both are distributed under the SIL Open Font License. See `assets/fonts/OFL.txt` and `assets/fonts/OFL-noto.txt`. New Chinese characters fall back to the reader’s system fonts until the subset is refreshed.
+
+The institution links display marks from [University of Science and Technology Beijing](https://www.ustb.edu.cn/images/u_logo2.png?240103), [Tencent via Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tencent_Logo.svg), and [Beijing Institute for General Artificial Intelligence](https://www.bigai.ai/wp-content/uploads/2022/10/cropped-logo1040.png). Each mark belongs to its respective organization.
 
 ## Image credits
 

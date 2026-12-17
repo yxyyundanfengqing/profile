@@ -7,71 +7,133 @@
     <meta name="color-scheme" content="light" />
     <title>杨雪元 Xueyuan Yang | 个人研究主页</title>
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20261104-2" />
-    <script src="script.js?v=20261104-3" defer></script>
+    <link rel="preload" href="assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css?v=20261217" />
+    <script src="script.js?v=20261217" defer></script>
   </head>
-  <body>
+  <body id="top">
     <a class="skip-link" href="#publications" data-i18n="skipLink">跳至论文</a>
-    <header class="hero" id="top">
-      <nav class="top-nav" aria-label="Main navigation / 主导航">
-        <a class="brand" href="#top">Xueyuan Yang<span aria-hidden="true">.</span></a>
-        <div class="nav-actions">
-          <a class="nav-publications" href="#publications" data-i18n="navPublications">论文</a>
-          <a class="top-email" href="mailto:XueyuanYang_ustb@163.com">XueyuanYang_ustb@163.com</a>
-          <div class="lang-switch" role="group" aria-label="语言 / Language">
-            <button class="lang-btn is-active" data-lang="zh" type="button" lang="zh-CN" aria-label="中文" aria-pressed="true">中</button>
-            <button class="lang-btn" data-lang="en" type="button" lang="en" aria-label="English" aria-pressed="false">EN</button>
-          </div>
+    <header class="masthead">
+      <nav class="container top-nav" aria-label="主导航 / Main navigation">
+        <a class="brand" href="#top">Xueyuan Yang</a>
+        <a href="#about" data-i18n="navAbout" aria-current="location">关于我</a>
+        <a href="#publications" data-i18n="navPublications">论文</a>
+        <a class="nav-contact" href="mailto:XueyuanYang_ustb@163.com" data-i18n="contact">联系我</a>
+        <div class="lang-switch" role="group" aria-label="语言 / Language" hidden>
+          <button class="lang-btn" data-lang="zh" type="button" lang="zh-CN" aria-label="中文" aria-pressed="true">中</button>
+          <button class="lang-btn" data-lang="en" type="button" lang="en" aria-label="English" aria-pressed="false">EN</button>
         </div>
       </nav>
-      <div class="hero-grid">
-        <section class="hero-main reveal">
-          <p class="eyebrow" data-i18n="heroEyebrow">个人研究主页</p>
-          <h1>
-            <span class="name-cn" data-i18n="heroNameCn">杨雪元</span>
-            <span class="name-en" data-i18n="heroNameEn">Xueyuan Yang</span>
-          </h1>
-          <div class="hero-research">
-            <h2 class="hero-research-label" data-i18n="researchTitle">研究方向</h2>
-            <ul class="research-interests">
-              <li data-i18n="interest3D">人体运动捕捉与三维重建</li>
-              <li data-i18n="interestRobotics">具身机器人</li>
-              <li data-i18n="interestHCI">人机交互</li>
-            </ul>
-            <p class="hero-research-text" data-i18n="researchBody">我关注人体运动捕捉与三维重建，并进一步探索运动感知与表示如何支持具身机器人的行动，以及人与智能系统的自然协作。</p>
-            <p class="research-related" data-i18n="researchRelated">相关方向：多模态感知、社会智能与 agent 框架。</p>
-          </div>
-        </section>
-        <aside class="hero-portrait reveal" style="--delay: 0.08s">
-          <img src="assets/avatar.jpg" alt="杨雪元的照片" width="480" height="480" fetchpriority="high" />
-        </aside>
-      </div>
     </header>
-    <main>
-      <section class="section" id="publications" aria-labelledby="publications-title" tabindex="-1">
-        <div class="section-header reveal">
-          <p class="section-tag" data-i18n="pubTag">Selected Publications</p>
+
+    <main class="container">
+      <section id="about" aria-labelledby="name">
+        <div class="profile">
+          <a class="portrait" href="assets/portrait.png" aria-haspopup="dialog">
+            <img src="assets/portrait.png" alt="杨雪元在湖边的照片" width="493" height="367" fetchpriority="high" />
+          </a>
+          <div class="social">
+            <a href="#publications" aria-label="论文 / Publications">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                <path d="M12 2 0 8.4l12 6.4 9-4.8v7.5h1.6V9.1l1.4-.7ZM5 13v4.6c3.8 4.1 10.2 4.1 14 0V13l-7 3.7Z"/>
+              </svg>
+              <span data-i18n="navPublications">论文</span>
+            </a>
+            <a href="https://github.com/yxyyundanfengqing" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                <path d="M12 .7a11.6 11.6 0 0 0-3.66 22.61c.58.11.8-.25.8-.56l-.02-2.17c-3.24.71-3.92-1.37-3.92-1.37-.53-1.33-1.29-1.69-1.29-1.69-1.06-.73.08-.71.08-.71 1.17.09 1.79 1.2 1.79 1.2 1.04 1.79 2.73 1.27 3.4.98.11-.76.41-1.27.74-1.56-2.59-.29-5.3-1.29-5.3-5.75 0-1.27.45-2.31 1.2-3.13-.12-.3-.52-1.47.11-3.08 0 0 .98-.32 3.2 1.19a11 11 0 0 1 5.83 0c2.22-1.51 3.19-1.19 3.19-1.19.64 1.61.24 2.78.12 3.08.74.82 1.2 1.86 1.2 3.13 0 4.47-2.73 5.46-5.32 5.74.42.36.79 1.07.79 2.16l-.01 3.17c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/>
+              </svg>
+              <span>GitHub</span>
+            </a>
+            <a href="mailto:XueyuanYang_ustb@163.com" aria-label="Email XueyuanYang_ustb@163.com">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round">
+                <rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/>
+              </svg>
+              <span>XueyuanYang_ustb@163.com</span>
+            </a>
+          </div>
+        </div>
+        <div class="intro">
+          <h1 id="name">
+            <img class="signature" src="assets/signature.svg" width="449" height="103" alt="Xueyuan Yang" />
+            <span lang="zh-CN">杨雪元</span>
+          </h1>
+          <div lang="zh-CN" class="bio">
+            <p>我的研究聚焦于<strong>人体运动捕捉与三维重建</strong>。在 <a href="#aaai-2024">AAAI 2024</a> 的论文中，我们用动作描述帮助模型从少量惯性传感器的信号中还原人体运动。</p>
+            <p>我也关注<strong>具身机器人</strong>与<strong>人机交互</strong>。在 <a href="#s3it">S³IT</a> 和 <a href="#tongsim">TongSIM</a> 项目中，我们探索智能体如何理解空间关系和社会规则，并与人协作。</p>
+            <p class="note">如果你也对多模态感知、社会智能或智能体框架感兴趣，欢迎<a href="mailto:XueyuanYang_ustb@163.com">邮件交流</a>。</p>
+          </div>
+          <div lang="en" class="bio">
+            <p>I study <strong>human motion capture and 3D reconstruction</strong>. In our <a href="#aaai-2024">AAAI 2024 paper</a>, we used descriptions of actions to help a model reconstruct human motion from a few wearable sensors.</p>
+            <p>I also work on <strong>embodied robotics</strong> and <strong>human–computer interaction</strong>. In <a href="#s3it">S³IT</a> and <a href="#tongsim">TongSIM</a>, we study how agents navigate space, reason about social norms, and work with people.</p>
+            <p class="note">Interested in multimodal perception, social intelligence, or agent frameworks? <a href="mailto:XueyuanYang_ustb@163.com">Get in touch</a>.</p>
+          </div>
+          <ul class="affiliations" aria-label="学校与机构 / Affiliations">
+            <li><a href="https://www.ustb.edu.cn/" target="_blank" rel="noopener noreferrer">
+              <img src="assets/organizations/ustb.png" width="245" height="47" alt="北京科技大学 · University of Science and Technology Beijing" />
+            </a></li>
+            <li><a href="https://www.tencent.com/" target="_blank" rel="noopener noreferrer">
+              <img src="assets/organizations/tencent.svg" width="1024" height="137" alt="腾讯 · Tencent" />
+            </a></li>
+            <li><a href="https://www.bigai.ai/" target="_blank" rel="noopener noreferrer">
+              <img src="assets/organizations/bigai.png" width="941" height="256" alt="北京通用人工智能研究院 · Beijing Institute for General Artificial Intelligence" />
+            </a></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="publications" aria-labelledby="publications-title" tabindex="-1">
+        <div class="section-header">
           <h2 id="publications-title" data-i18n="pubTitle">论文与研究</h2>
-          <p class="section-text" data-i18n="pubIntro">以下按代表性列出研究工作。作者顺序与原论文一致，加粗标出本人；预印本与正式发表分别标注。</p>
+          <div class="filters" role="group" aria-label="论文类型 / Publication type" hidden>
+            <button type="button" data-filter="all" data-i18n="all" aria-pressed="true">全部</button>
+            <button type="button" data-filter="published" data-i18n="published" aria-pressed="false">已发表</button>
+            <button type="button" data-filter="preprint" data-i18n="preprint" aria-pressed="false">预印本</button>
+          </div>
         </div>
         <div class="publication-list" id="publication-list"></div>
         <noscript>
           <p>论文链接 / Publication links:</p>
           <ol class="static-publications">
-            <li><a href="https://ojs.aaai.org/index.php/AAAI/article/view/28888">Spatial-Related Sensors Matters: 3D Human Motion Reconstruction Assisted with Textual Semantics</a> · AAAI 2024</li>
-            <li><a href="https://arxiv.org/abs/2512.19992">S³IT: A Benchmark for Spatially Situated Social Intelligence Test</a> · 2025 preprint</li>
-            <li><a href="https://arxiv.org/abs/2512.20206">TongSIM: A General Platform for Simulating Intelligent Machines</a> · 2025 preprint</li>
-            <li><a href="https://doi.org/10.1109/VRW70859.2026.00248">Towards Trustworthy Human-AI Coexistence: A Physical-Social Benchmark for Safe Embodied AI in Symmetrical Reality</a> · IEEE VRW 2026</li>
-            <li><a href="https://doi.org/10.3390/sym14112396">Interactive Image Segmentation Based on Feature-Aware Attention</a> · Symmetry 2022</li>
+            <li id="aaai-2024"><a href="https://ojs.aaai.org/index.php/AAAI/article/view/28888">Spatial-Related Sensors Matters: 3D Human Motion Reconstruction Assisted with Textual Semantics</a> · AAAI 2024</li>
+            <li id="s3it"><a href="https://arxiv.org/abs/2512.19992">S³IT: A Benchmark for Spatially Situated Social Intelligence Test</a> · 2025 preprint</li>
+            <li id="tongsim"><a href="https://arxiv.org/abs/2512.20206">TongSIM: A General Platform for Simulating Intelligent Machines</a> · 2025 preprint</li>
+            <li id="vr-2026"><a href="https://doi.org/10.1109/VRW70859.2026.00248">Towards Trustworthy Human-AI Coexistence: A Physical-Social Benchmark for Safe Embodied AI in Symmetrical Reality</a> · IEEE VRW 2026</li>
+            <li id="symmetry-2022"><a href="https://doi.org/10.3390/sym14112396">Interactive Image Segmentation Based on Feature-Aware Attention</a> · Symmetry 2022</li>
           </ol>
         </noscript>
       </section>
     </main>
-    <footer>
-      <p>© <span id="year">2026</span> <span data-i18n="footerSuffix">Xueyuan Yang · 基于 GitHub Pages 部署</span></p>
+    <footer class="container">
+      <p>© <span id="year">2026</span> Xueyuan Yang</p>
+      <a href="mailto:XueyuanYang_ustb@163.com">XueyuanYang_ustb@163.com</a>
+      <a href="#top" class="back-top"><span data-i18n="backTop">返回顶部</span> ↑</a>
     </footer>
+    <template id="paper-template">
+      <article class="paper">
+        <div class="paper-visual">
+          <button class="paper-teaser" type="button" aria-haspopup="dialog">
+            <img loading="lazy" decoding="async" alt="" />
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-7 7m-3 9H4v-6m0 6 7-7"/></svg>
+          </button>
+          <p class="figure-credit" hidden>Figure 4 · <a href="https://doi.org/10.3390/sym14112396">Sun et al., Symmetry 2022</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+        </div>
+        <div class="paper-main">
+          <div class="paper-meta"><span class="venue"></span><span class="status"></span></div>
+          <h3 class="paper-title" lang="en"><a target="_blank" rel="noopener noreferrer"></a></h3>
+          <p class="paper-authors" lang="en"></p>
+          <p class="paper-overview"></p>
+          <div class="paper-links"></div>
+          <p class="block-text" hidden></p>
+        </div>
+      </article>
+    </template>
+    <dialog id="viewer" aria-labelledby="figure-title">
+      <form method="dialog">
+        <p id="figure-title"></p>
+        <button type="submit" aria-label="关闭 / Close" autofocus>×</button>
+      </form>
+      <img alt="" />
+    </dialog>
   </body>
 </html>
