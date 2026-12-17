@@ -6,12 +6,49 @@
     <meta name="description" content="杨雪元（Xueyuan Yang）的研究主页，围绕人体运动捕捉与三维重建、具身机器人、人机交互，展示运动重建、具身智能与交互式图像分割等合作研究。" />
     <meta name="color-scheme" content="light" />
     <title>杨雪元 Xueyuan Yang | 个人研究主页</title>
+    <link rel="canonical" href="https://yxyyundanfengqing.github.io/" />
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-    <link rel="preload" href="assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=20261217" />
-    <script src="script.js?v=20261217" defer></script>
+    <link rel="stylesheet" href="styles.css?v=20261217-3" />
+    <script src="script.js?v=20261217-3" defer></script>
   </head>
   <body id="top">
+    <dialog id="welcome" aria-label="Hello, World!">
+      <svg viewBox="0 0 544 126" aria-hidden="true" fill="none" stroke="url(#hello-ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.2">
+        <defs>
+          <linearGradient id="hello-ink" gradientUnits="userSpaceOnUse" x1="7" x2="514" y1="0" y2="0">
+            <stop stop-color="#0789ff"/>
+            <stop offset=".34" stop-color="#6060f1"/>
+            <stop offset=".67" stop-color="#c04bf2"/>
+            <stop offset="1" stop-color="#ff375f"/>
+          </linearGradient>
+        </defs>
+        <!-- H -->
+        <path pathLength="1" style="--start:0s;--time:.2s" d="M9 48 C5 32 40 5 39 24 C38 37 24 75 20 88"/>
+        <path pathLength="1" style="--start:.18s;--time:.26s" d="M14 61 C40 72 86 24 75 15 C63 9 34 95 59 88 Q69 87 84 70"/>
+        <!-- ello, -->
+        <path pathLength="1" style="--start:.43s;--time:.53s" d="M84 70 C113 51 90 48 82 70 C72 105 119 82 143 28 C158 -7 121 23 115 70 C109 119 172 56 181 24 C187 1 155 36 152 75 C151 99 173 88 188 69 C198 55 205 54 208 60 C193 49 174 91 191 89 C203 88 218 58 206 59 C201 61 207 83 227 67"/>
+        <path pathLength="1" style="--start:.95s;--time:.08s" d="M225 86 Q233 83 218 102"/>
+        <!-- World! -->
+        <path pathLength="1" style="--start:1.02s;--time:.27s" d="M252 43 C252 27 283 5 280 26 C275 51 255 125 296 66 L322 25 C301 88 310 111 346 60 C365 32 373 3 360 15 C348 27 343 87 375 66"/>
+        <path pathLength="1" style="--start:1.28s;--time:.51s" d="M387 60 C376 47 351 90 369 89 C382 89 397 58 386 59 C375 61 397 91 414 52 C419 40 402 60 416 62 Q424 62 428 58 C410 92 426 100 451 70 C470 48 488 3 471 20 C452 38 431 119 467 77 C475 68 484 50 492 61 C483 49 460 92 474 89 C488 86 506 37 511 19 C489 69 480 108 506 78"/>
+        <path pathLength="1" style="--start:1.78s;--time:.13s" d="M535 28 L519 68 M513 86 l-.6 1.6"/>
+      </svg>
+      <button type="button" autofocus><span data-i18n="skipIntro">跳过</span> <span aria-hidden="true">→</span></button>
+    </dialog>
+    <script>
+      // Start before the rest of the page loads. Direct links skip the greeting.
+      (() => {
+        const welcome = document.getElementById("welcome");
+        if (!["", "#top", "#about"].includes(location.hash) || !welcome.showModal || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        welcome.showModal();
+        const timer = setTimeout(() => welcome.close(), 2520);
+        welcome.addEventListener("click", () => welcome.close());
+        welcome.addEventListener("close", () => {
+          clearTimeout(timer);
+          document.body.classList.add("arrived");
+        }, { once: true });
+      })();
+    </script>
     <a class="skip-link" href="#publications" data-i18n="skipLink">跳至论文</a>
     <header class="masthead">
       <nav class="container top-nav" aria-label="主导航 / Main navigation">
@@ -85,19 +122,17 @@
       <section id="publications" aria-labelledby="publications-title" tabindex="-1">
         <div class="section-header">
           <h2 id="publications-title" data-i18n="pubTitle">论文与研究</h2>
-          <div class="filters" role="group" aria-label="论文类型 / Publication type" hidden>
-            <button type="button" data-filter="all" data-i18n="all" aria-pressed="true">全部</button>
-            <button type="button" data-filter="published" data-i18n="published" aria-pressed="false">已发表</button>
-            <button type="button" data-filter="preprint" data-i18n="preprint" aria-pressed="false">预印本</button>
-          </div>
+          <span id="publication-count">7</span>
         </div>
         <div class="publication-list" id="publication-list"></div>
         <noscript>
           <p>论文链接 / Publication links:</p>
           <ol class="static-publications">
+            <li id="kinematics-2612-08160"><a href="https://arxiv.org/abs/2612.08160">Kinematics-Enhanced Global Human Motion Capture with a Moving Monocular Camera and Sparse Inertial Sensors</a> · arXiv 2026</li>
+            <li id="embodied-monitor"><a href="https://arxiv.org/abs/2611.37053">EmbodiedMonitor: Can Embodied Agents Reliably Assess Their Own Performance?</a> · arXiv 2026</li>
             <li id="aaai-2024"><a href="https://ojs.aaai.org/index.php/AAAI/article/view/28888">Spatial-Related Sensors Matters: 3D Human Motion Reconstruction Assisted with Textual Semantics</a> · AAAI 2024</li>
-            <li id="s3it"><a href="https://arxiv.org/abs/2512.19992">S³IT: A Benchmark for Spatially Situated Social Intelligence Test</a> · 2025 preprint</li>
-            <li id="tongsim"><a href="https://arxiv.org/abs/2512.20206">TongSIM: A General Platform for Simulating Intelligent Machines</a> · 2025 preprint</li>
+            <li id="s3it"><a href="https://arxiv.org/abs/2512.19992">S³IT: A Benchmark for Spatially Situated Social Intelligence Test</a> · arXiv 2025</li>
+            <li id="tongsim"><a href="https://arxiv.org/abs/2512.20206">TongSIM: A General Platform for Simulating Intelligent Machines</a> · arXiv 2025</li>
             <li id="vr-2026"><a href="https://doi.org/10.1109/VRW70859.2026.00248">Towards Trustworthy Human-AI Coexistence: A Physical-Social Benchmark for Safe Embodied AI in Symmetrical Reality</a> · IEEE VRW 2026</li>
             <li id="symmetry-2022"><a href="https://doi.org/10.3390/sym14112396">Interactive Image Segmentation Based on Feature-Aware Attention</a> · Symmetry 2022</li>
           </ol>
@@ -119,7 +154,7 @@
           <p class="figure-credit" hidden>Figure 4 · <a href="https://doi.org/10.3390/sym14112396">Sun et al., Symmetry 2022</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
         </div>
         <div class="paper-main">
-          <div class="paper-meta"><span class="venue"></span><span class="status"></span></div>
+          <div class="paper-meta"><span class="venue"></span></div>
           <h3 class="paper-title" lang="en"><a target="_blank" rel="noopener noreferrer"></a></h3>
           <p class="paper-authors" lang="en"></p>
           <p class="paper-overview"></p>

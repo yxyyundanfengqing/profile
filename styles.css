@@ -57,6 +57,61 @@ img, svg { display: block; }
 }
 .skip-link:focus { transform: none; }
 
+/* A short, skippable greeting on entry */
+#welcome {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: #fff;
+  overflow: hidden;
+  color: var(--body);
+}
+#welcome[open] {
+  display: grid;
+  place-items: center;
+  animation: welcome-out .4s ease-in-out 2.1s forwards;
+}
+#welcome::backdrop { background: transparent; }
+#welcome::before {
+  content: "";
+  position: absolute;
+  width: min(78vw, 850px);
+  height: min(33vw, 280px);
+  background: radial-gradient(ellipse at 25% 48%, #68b2ff38, transparent 54%),
+              radial-gradient(ellipse at 56% 36%, #c092ff2b, transparent 56%),
+              radial-gradient(ellipse at 76% 62%, #ff789631, transparent 49%);
+  filter: blur(5vmin);
+}
+#welcome svg {
+  position: relative;
+  width: min(81vw, 1000px, 260vh);
+  filter: drop-shadow(0 2px 5px #817dff33);
+}
+#welcome path {
+  stroke-dasharray: 1;
+  animation: handwriting var(--time) linear var(--start) both;
+}
+#welcome button {
+  position: absolute;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  padding: 13px 20px;
+  font-size: .95rem;
+  border-radius: 10px;
+}
+#welcome button:focus-visible { outline: 1px solid #bfcdeb; outline-offset: 0; }
+#welcome button:hover { color: var(--link); background: #f4f6fb; }
+@keyframes handwriting { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes welcome-out { to { opacity: 0; } }
+@keyframes settle { from { opacity: .62; translate: 0 8px; } to { opacity: 1; translate: none; } }
+.arrived #about { animation: settle .42s ease-out; }
+
 /* Navigation */
 .masthead {
   position: sticky;
@@ -66,7 +121,7 @@ img, svg { display: block; }
   backdrop-filter: blur(20px);
   border-bottom: 1px solid rgb(16 21 33 / 9%);
 }
-.top-nav, .lang-switch, .filters { display: flex; align-items: center; }
+.top-nav, .lang-switch { display: flex; align-items: center; }
 .top-nav {
   min-height: var(--nav-height);
   gap: clamp(20px, 2.5vw, 34px);
@@ -196,7 +251,7 @@ h1 span { color: #454550; font-size: 1.45rem; font-weight: 500; letter-spacing: 
   flex-wrap: wrap;
   justify-content: space-between;
 }
-.section-header { margin-bottom: 30px; gap: 6px 18px; }
+.section-header { margin-bottom: 30px; justify-content: start; gap: 10px; }
 h2 {
   font-size: 1.48rem;
   font-weight: 700;
@@ -205,16 +260,15 @@ h2 {
   background-clip: text;
   color: transparent;
 }
-.filters { font-size: .86rem; color: var(--muted); gap: 23px; }
-.filters button { min-height: 40px; position: relative; }
-.filters [aria-pressed="true"]::after {
-  content: "";
-  height: 2px;
-  background: var(--spectrum);
-  width: 100%;
-  position: absolute;
-  bottom: 3px;
-  left: 0;
+#publication-count {
+  min-width: 1.8em;
+  padding: .1em .42em;
+  background: #f2f3f7;
+  border-radius: 1em;
+  color: var(--body);
+  font-size: .94rem;
+  font-weight: 600;
+  text-align: center;
 }
 .publication-list { display: grid; gap: 16px; }
 .paper {
@@ -266,7 +320,6 @@ h2 {
   border-radius: 20px;
   font-weight: 650;
 }
-.status { color: var(--muted); }
 .paper-title { margin-block: 8px 5px; font-size: 1.15rem; line-height: 1.27; font-weight: 700; letter-spacing: -.012em; }
 .paper-authors { font-size: .91rem; color: var(--muted); line-height: 1.46; }
 .paper-authors strong { color: var(--ink); }
@@ -307,7 +360,7 @@ footer {
 }
 .back-top { margin-left: auto; }
 html:has(dialog[open]) { overflow: hidden; }
-dialog {
+#viewer {
   border: 0;
   padding: 0;
   color: var(--ink);
@@ -315,11 +368,11 @@ dialog {
   border-radius: 18px;
   box-shadow: 0 20px 90px #0b102346;
 }
-dialog::backdrop { background: #161828aa; backdrop-filter: blur(5px); }
-dialog form { display: flex; align-items: center; padding: 12px 16px 12px 23px; gap: 20px; justify-content: space-between; }
-dialog p { font-size: .99rem; font-weight: 650; }
-dialog button { font-size: 24px; min-width: 38px; background: #f3f3f6; border-radius: 50%; }
-dialog img { width: 100%; max-height: 76dvh; object-fit: contain; padding: 0 16px 16px; }
+#viewer::backdrop { background: #161828aa; backdrop-filter: blur(5px); }
+#viewer form { display: flex; align-items: center; padding: 12px 16px 12px 23px; gap: 20px; justify-content: space-between; }
+#viewer p { font-size: .99rem; font-weight: 650; }
+#viewer button { font-size: 24px; min-width: 38px; background: #f3f3f6; border-radius: 50%; }
+#viewer img { width: 100%; max-height: 76dvh; object-fit: contain; padding: 0 16px 16px; }
 @media (hover: hover) {
   .paper:hover { background: #f8f9fc; }
 }
@@ -359,7 +412,6 @@ dialog img { width: 100%; max-height: 76dvh; object-fit: contain; padding: 0 16p
   .affiliations { padding-top: 12px; }
   .section-header { margin-bottom: 24px; }
   h2 { font-size: 1.27rem; }
-  .filters { font-size: .81rem; gap: 15px; }
   .publication-list { gap: 42px; }
   .paper { display: flex; flex-direction: column; gap: 20px; padding: 0; }
   .paper-visual, .paper-main { width: 100%; margin-top: 0; }
@@ -371,8 +423,8 @@ dialog img { width: 100%; max-height: 76dvh; object-fit: contain; padding: 0 16p
   .paper-links a, .paper-links button { min-height: 34px; }
   footer { margin-top: 50px; }
   footer a[href^="mailto"] { order: 1; flex-basis: 100%; }
-  dialog form { padding: 12px; gap: 12px; }
-  dialog p { font-size: .87rem; }
+  #viewer form { padding: 12px; gap: 12px; }
+  #viewer p { font-size: .87rem; }
 }
 @media (max-width: 480px) {
   .affiliations { grid-template-columns: 1.3fr 1fr; gap: 8px 8%; padding: 16px 3% 0; }
@@ -384,7 +436,6 @@ dialog img { width: 100%; max-height: 76dvh; object-fit: contain; padding: 0 16p
 @media (max-width: 375px) {
   .top-nav { gap: 10px; }
   .lang-btn { min-width: 27px; }
-  .filters { gap: 11px; }
   .paper-links a, .paper-links button { padding-inline: 9px; }
 }
 @media (max-width: 350px) {
@@ -401,6 +452,6 @@ dialog img { width: 100%; max-height: 76dvh; object-fit: contain; padding: 0 16p
 }
 @media print {
   h2 { color: black; }
-  .masthead, .filters, .social, .back-top, .paper-links button { display: none; }
+  #welcome, .masthead, .social, .back-top, .paper-links button { display: none; }
   .paper { break-inside: avoid; }
 }

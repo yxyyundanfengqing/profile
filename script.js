@@ -3,6 +3,7 @@ const translations = {
     "pageTitle": "杨雪元 Xueyuan Yang | 个人研究主页",
     "pageDescription": "杨雪元（Xueyuan Yang）的研究主页，围绕人体运动捕捉与三维重建、具身机器人、人机交互，展示运动重建、具身智能与交互式图像分割等合作研究。",
     "skipLink": "跳至论文",
+    "skipIntro": "跳过",
     "navPublications": "论文",
     "portraitAlt": "杨雪元在湖边的照片",
     "abstractLabel": "摘要",
@@ -11,9 +12,6 @@ const translations = {
     "navAbout": "关于我",
     "contact": "联系我",
     "pubTitle": "论文与研究",
-    "all": "全部",
-    "published": "已发表",
-    "preprint": "预印本",
     "backTop": "返回顶部",
     "enlarge": "放大查看",
     "closeLabel": "收起摘要",
@@ -23,6 +21,7 @@ const translations = {
     "pageTitle": "Xueyuan Yang | Research Portfolio",
     "pageDescription": "Xueyuan Yang’s research portfolio, covering human motion capture and 3D reconstruction, embodied robotics, and human–computer interaction, with work on motion reconstruction, embodied AI, and interactive image segmentation.",
     "skipLink": "Skip to publications",
+    "skipIntro": "Skip",
     "navPublications": "Publications",
     "portraitAlt": "Xueyuan Yang by the lake",
     "abstractLabel": "Abstract",
@@ -31,9 +30,6 @@ const translations = {
     "navAbout": "About",
     "contact": "Contact",
     "pubTitle": "Publications",
-    "all": "All",
-    "published": "Published",
-    "preprint": "Preprints",
     "backTop": "Back to top",
     "enlarge": "Enlarge figure",
     "closeLabel": "Hide abstract",
@@ -43,8 +39,69 @@ const translations = {
 
 const publications = [
   {
+    "id": "kinematics-2612-08160",
+    "venue": "arXiv 2612.08160",
+    "year": "2026",
+    "status": {
+      "zh": "预印本",
+      "en": "Preprint"
+    },
+    "title": "Kinematics-Enhanced Global Human Motion Capture with a Moving Monocular Camera and Sparse Inertial Sensors",
+    "authors": "Xueyuan Yang, Jieya Xue, Chao Yao, Xiaojuan Ban",
+    "teaser": {
+      "src": "assets/teasers/kinematics-2612.08160.webp"
+    },
+    "summary": {
+      "zh": "融合移动单目视频与六枚可穿戴 IMU，联合估计人体三维姿态和世界坐标系下的运动轨迹。",
+      "en": "Moving monocular video and six wearable IMUs for joint 3D human pose estimation and global trajectory recovery."
+    },
+    "abstract": {
+      "zh": "该方法从移动单目相机和六枚可穿戴 IMU 的观测中恢复三维人体姿态与全局轨迹。运动学增强图网络利用人体骨架结构和传感器布局融合二维关键点与 IMU 朝向，并辅以稠密图像特征。轨迹分支利用相机角速度区分相机与人体运动，并施加足地接触约束。实验在 TotalCapture、3DPW 和 EMDB 上评估了姿态和轨迹精度。",
+      "en": "This work estimates 3D human poses and world-frame trajectories from a moving monocular camera and six body-worn IMUs. A kinematics-enhanced graph network uses skeletal structure and sensor placement to fuse 2D keypoints with IMU orientations, complemented by dense image features. The trajectory branch uses camera angular velocity to separate camera and subject motion and applies foot–ground contact constraints. Pose and trajectory accuracy are evaluated on TotalCapture, 3DPW, and EMDB."
+    },
+    "links": [
+      {
+        "label": {
+          "zh": "论文",
+          "en": "Paper"
+        },
+        "url": "https://arxiv.org/abs/2612.08160"
+      }
+    ]
+  },
+  {
+    "id": "embodied-monitor",
+    "venue": "arXiv 2611.37053",
+    "year": "2026",
+    "status": {
+      "zh": "预印本",
+      "en": "Preprint"
+    },
+    "title": "EmbodiedMonitor: Can Embodied Agents Reliably Assess Their Own Performance?",
+    "authors": "Xueyuan Yang, Yuxi Wang, Ruizhe Chen, Zhenliang Zhang, Yujia Peng",
+    "teaser": {
+      "src": "assets/teasers/embodiedmonitor-2611.37053.webp"
+    },
+    "summary": {
+      "zh": "评测具身智能体在任务执行前、中、后的自我评估能力，衡量判断准确性与置信度校准。",
+      "en": "A benchmark for the accuracy and confidence calibration of embodied agents’ self-assessments before, during, and after task execution."
+    },
+    "abstract": {
+      "zh": "EmbodiedMonitor 基于 TongSIM 构建，涵盖 39 个高保真室内场景、152 类物体和 41,321 个任务实例。基准引入动作失败与环境状态扰动，并沿同一条执行轨迹，将智能体对当前进度、动作引起的变化、最终结果及事后表现的判断与环境真值对齐。对 8 个多模态模型的闭环评测发现，高估进度、过度自信、误报进展和漏判进度倒退仍较普遍。",
+      "en": "Built on TongSIM, EmbodiedMonitor covers 39 high-fidelity indoor scenes, 152 object categories, and 41,321 task instances. It introduces action failures and changes to the environment, then checks agents’ judgments of progress, action effects, expected outcomes, and completed tasks against simulator ground truth from the same run. In closed-loop tests of eight multimodal models, agents often overestimated progress, expressed too much confidence, reported progress that had not occurred, and missed setbacks."
+    },
+    "links": [
+      {
+        "label": {
+          "zh": "论文",
+          "en": "Paper"
+        },
+        "url": "https://arxiv.org/abs/2611.37053"
+      }
+    ]
+  },
+  {
     "venue": "AAAI 2024",
-    "type": "published",
     "year": "2024",
     "status": {
       "zh": "会议论文",
@@ -83,7 +140,6 @@ const publications = [
   },
   {
     "venue": "arXiv 2512.19992",
-    "type": "preprint",
     "year": "2025",
     "status": {
       "zh": "预印本",
@@ -122,7 +178,6 @@ const publications = [
   },
   {
     "venue": "arXiv 2512.20206",
-    "type": "preprint",
     "year": "2025",
     "status": {
       "zh": "预印本 · 仿真平台",
@@ -169,7 +224,6 @@ const publications = [
   },
   {
     "venue": "IEEE VR 2026 (VRW)",
-    "type": "published",
     "year": "2026",
     "status": {
       "zh": "已发表 · 海报论文",
@@ -209,7 +263,6 @@ const publications = [
   {
     "id": "symmetry-2022",
     "venue": "Symmetry 14(11), 2396",
-    "type": "published",
     "year": "2022",
     "status": {
       "zh": "期刊论文",
@@ -264,9 +317,8 @@ function authorNames(names) {
 const list = document.getElementById("publication-list");
 const template = document.getElementById("paper-template");
 const viewer = document.getElementById("viewer");
-const filters = document.querySelector(".filters");
+document.getElementById("publication-count").textContent = publications.length;
 const languages = document.querySelector(".lang-switch");
-let activeFilter = "all";
 
 const symbols = {
   Paper: "M6 3h8l5 5v13H6z M14 3v6h5 M9 13h7m-7 4h5",
@@ -310,7 +362,6 @@ function createPaper(paper, lang, expanded) {
   const dict = translations[lang];
   const card = template.content.firstElementChild.cloneNode(true);
   card.id = paper.id;
-  card.dataset.type = paper.type;
   const title = card.querySelector("h3");
   title.id = paper.id + "-title";
   card.setAttribute("aria-labelledby", title.id);
@@ -328,7 +379,6 @@ function createPaper(paper, lang, expanded) {
 
   const venue = paper.venue.includes(paper.year) ? paper.venue : paper.venue + " · " + paper.year;
   card.querySelector(".venue").textContent = venue;
-  card.querySelector(".status").textContent = paper.status[lang];
   const authors = card.querySelector(".paper-authors");
   if (paper.authorsPreview) {
     const toggle = document.createElement("button");
@@ -379,36 +429,6 @@ function createPaper(paper, lang, expanded) {
   return card;
 }
 
-function filterPapers(type) {
-  activeFilter = type;
-  for (const button of filters.querySelectorAll("button")) {
-    button.setAttribute("aria-pressed", String(button.dataset.filter === type));
-  }
-  for (const article of list.children) {
-    article.hidden = type !== "all" && article.dataset.type !== type;
-  }
-}
-
-// Direct links to a paper should work even when a different type is selected.
-function showLinkedPaper() {
-  const target = document.getElementById(location.hash.slice(1));
-  if (target?.matches(".paper[hidden]")) {
-    filterPapers("all");
-    target.scrollIntoView();
-  }
-}
-
-filters.addEventListener("click", (event) => {
-  const button = event.target.closest("[data-filter]");
-  if (button) filterPapers(button.dataset.filter);
-});
-window.addEventListener("hashchange", showLinkedPaper);
-document.querySelectorAll(".bio a[href^='#']").forEach((link) => {
-  link.addEventListener("click", () => {
-    if (document.querySelector(link.hash)?.hidden) filterPapers("all");
-  });
-});
-
 function setLanguage(lang) {
   const dict = translations[lang];
   document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
@@ -423,7 +443,6 @@ function setLanguage(lang) {
   }
   const expanded = new Set(Array.from(list.querySelectorAll('[aria-expanded="true"]'), (button) => button.id));
   list.replaceChildren(...publications.map((paper) => createPaper(paper, lang, expanded)));
-  filterPapers(activeFilter);
 }
 
 languages.addEventListener("click", (event) => {
@@ -437,7 +456,7 @@ languages.addEventListener("click", (event) => {
 let savedLanguage;
 try { savedLanguage = localStorage.getItem("portfolio_lang"); } catch { /* Storage disabled */ }
 setLanguage(savedLanguage === "en" ? "en" : "zh");
-languages.hidden = filters.hidden = false;
+languages.hidden = false;
 document.getElementById("year").textContent = new Date().getFullYear();
 
 const publicationsSection = document.getElementById("publications");
