@@ -8,8 +8,9 @@
     <title>杨雪元 Xueyuan Yang | 个人研究主页</title>
     <link rel="canonical" href="https://yxyyundanfengqing.github.io/" />
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="preload" as="image" href="assets/portrait.webp" type="image/webp" fetchpriority="high" />
     <link rel="stylesheet" href="styles.css?v=20261217-3" />
-    <script src="script.js?v=20261217-3" defer></script>
+    <script src="script.js?v=20261218-1" defer></script>
   </head>
   <body id="top">
     <dialog id="welcome" aria-label="Hello, World!">
@@ -47,6 +48,9 @@
           clearTimeout(timer);
           document.body.classList.add("arrived");
         }, { once: true });
+
+        // Start the two local fonts in parallel while the greeting plays.
+        if (document.fonts) Promise.allSettled(Array.from(document.fonts, font => font.load()));
       })();
     </script>
     <a class="skip-link" href="#publications" data-i18n="skipLink">跳至论文</a>
@@ -66,8 +70,8 @@
     <main class="container">
       <section id="about" aria-labelledby="name">
         <div class="profile">
-          <a class="portrait" href="assets/portrait.png" aria-haspopup="dialog">
-            <img src="assets/portrait.png" alt="杨雪元在湖边的照片" width="493" height="367" fetchpriority="high" />
+          <a class="portrait" href="assets/portrait.webp" aria-haspopup="dialog">
+            <img src="assets/portrait.webp" alt="杨雪元在湖边的照片" width="493" height="367" loading="eager" fetchpriority="high" />
           </a>
           <div class="social">
             <a href="#publications" aria-label="论文 / Publications">
@@ -92,7 +96,7 @@
         </div>
         <div class="intro">
           <h1 id="name">
-            <img class="signature" src="assets/signature.svg" width="449" height="103" alt="Xueyuan Yang" />
+            <img class="signature" fetchpriority="high" src="assets/signature.svg" width="449" height="103" alt="Xueyuan Yang" />
             <span lang="zh-CN">杨雪元</span>
           </h1>
           <div lang="zh-CN" class="bio">
@@ -148,7 +152,7 @@
       <article class="paper">
         <div class="paper-visual">
           <button class="paper-teaser" type="button" aria-haspopup="dialog">
-            <img loading="lazy" decoding="async" alt="" />
+            <img loading="lazy" decoding="async" fetchpriority="low" alt="" />
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-7 7m-3 9H4v-6m0 6 7-7"/></svg>
           </button>
           <p class="figure-credit" hidden>Figure 4 · <a href="https://doi.org/10.3390/sym14112396">Sun et al., Symmetry 2022</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>

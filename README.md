@@ -21,6 +21,7 @@ The site uses HTML, CSS, and JavaScript, with no package installation or build s
 - Original author ordering, highlighted personal authorship, and expandable full author lists for large collaborations.
 - Responsive layouts, keyboard-operable disclosures, reduced-motion support, and static publication links when JavaScript is disabled.
 - A skippable handwritten greeting, animated signature, links to the three institutions, and locally hosted fonts. Direct links bypass the greeting. Reduced motion disables both animations.
+- The browser preloads the WebP portrait. While the greeting plays, the profile images and fonts take priority over publication figures. Skipping the greeting releases the figures immediately.
 - The portrait and all publication figures open in a full-image viewer. Press Escape or use the close button to return to the page.
 
 ## Repository structure
@@ -31,7 +32,8 @@ The site uses HTML, CSS, and JavaScript, with no package installation or build s
 ├── script.js           # Bilingual text, publication data, and interactions
 ├── styles.css          # Typography, layout, and responsive styles
 ├── assets/
-│   ├── portrait.png    # Profile photo, shown uncropped in the viewer
+│   ├── portrait.webp   # High-quality 493 × 367 portrait used on the page and in the viewer
+│   ├── portrait.png    # Original source image
 │   ├── signature.svg   # Animated wordmark
 │   ├── organizations/  # Institution logos
 │   ├── fonts/          # Local fonts and licenses

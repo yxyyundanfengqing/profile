@@ -358,6 +358,16 @@ viewer.addEventListener("click", (event) => {
   if (event.target === viewer) viewer.close();
 });
 
+// Only defer off-screen figures while the welcome screen covers the page.
+const welcome = document.getElementById("welcome");
+const profileReady = welcome.open ? Promise.race([
+  Promise.allSettled([
+    document.fonts?.ready,
+    ...Array.from(document.querySelectorAll("#about img"), image => image.decode?.())
+  ]),
+  new Promise(resolve => welcome.addEventListener("close", resolve, { once: true }))
+]) : null;
+
 function createPaper(paper, lang, expanded) {
   const dict = translations[lang];
   const card = template.content.firstElementChild.cloneNode(true);
@@ -371,7 +381,11 @@ function createPaper(paper, lang, expanded) {
 
   const figure = card.querySelector(".paper-teaser");
   const image = figure.querySelector("img");
-  image.src = paper.teaser.src;
+  if (profileReady && welcome.open) {
+    profileReady.then(() => { image.src = paper.teaser.src; });
+  } else {
+    image.src = paper.teaser.src;
+  }
   image.alt = dict.figureAlt + paper.title;
   figure.setAttribute("aria-label", dict.enlarge + " · " + paper.title);
   figure.addEventListener("click", () => openViewer(image, paper.title));
