@@ -130,6 +130,13 @@ const publications = [
           "en": "Presentation"
         },
         "url": "https://underline.io/lecture/92018-spatial-related-sensors-matters-3d-human-motion-reconstruction-assisted-with-textual-semantics"
+      },
+      {
+        "label": {
+          "zh": "演示",
+          "en": "Demo"
+        },
+        "url": "/assets/video/AAAI24Yang.mp4"
       }
     ],
     "id": "aaai-2024",
